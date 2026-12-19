@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="568" height="22" viewBox="0 0 568 22" role="img" aria-label="license AGPLv3, Tauri v2, Rust Backend, React 18, platform Windows macOS Linux">
+  <style>
+    text {
+      font-family: Verdana, DejaVu Sans, "Segoe UI", sans-serif;
+      font-size: 11px;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+  </style>
+
+  <!-- Badge 1: license | AGPLv3 -->
+  <g transform="translate(0, 0)">
+    <rect width="50" height="22" fill="#27272A" />
+    <rect x="50" width="56" height="22" fill="#34D399" />
+    <text x="25" y="11" fill="#F4F4F5">license</text>
+    <text x="78" y="11" fill="#0E1412" font-weight="600">AGPLv3</text>
+  </g>
+
+  <!-- Badge 2: Tauri | v2 -->
+  <g transform="translate(114, 0)">
+    <rect width="42" height="22" fill="#27272A" />
+    <rect x="42" width="28" height="22" fill="#24C8DB" />
+    <text x="21" y="11" fill="#F4F4F5">Tauri</text>
+    <text x="56" y="11" fill="#0E1412" font-weight="600">v2</text>
+  </g>
+
+  <!-- Badge 3: Rust | Backend -->
+  <g transform="translate(192, 0)">
+    <rect width="38" height="22" fill="#27272A" />
+    <rect x="38" width="58" height="22" fill="#CE422B" />
+    <text x="19" y="11" fill="#F4F4F5">Rust</text>
+    <text x="67" y="11" fill="#FFFFFF" font-weight="600">Backend</text>
+  </g>
+
+  <!-- Badge 4: React | 18 -->
+  <g transform="translate(296, 0)">
+    <rect width="44" height="22" fill="#27272A" />
+    <rect x="44" width="28" height="22" fill="#61DAFB" />
+    <text x="22" y="11" fill="#F4F4F5">React</text>
+    <text x="58" y="11" fill="#0E1412" font-weight="600">18</text>
+  </g>
+
+  <!-- Badge 5: platform | Windows · macOS · Linux -->
+  <g transform="translate(376, 0)">
+    <rect width="58" height="22" fill="#27272A" />
+    <rect x="58" width="134" height="22" fill="#3F3F46" />
+    <text x="29" y="11" fill="#F4F4F5">platform</text>
+    <text x="125" y="11" fill="#F4F4F5" font-weight="600">Windows · macOS · Linux</text>
+  </g>
+</svg>

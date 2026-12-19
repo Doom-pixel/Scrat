@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for all Scrat windows",
+  "windows": ["main", "overlay", "capture", "toast"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:default",
+    "core:app:default",
+    "core:menu:default",
+    "core:tray:default",
+    "dialog:default",
+    "opener:default"
+  ]
+}
