@@ -96,8 +96,9 @@ PROCEDURE:
      Also check OS-native Tauri v2 build deps:
      - Windows: MSVC cl.exe (VS 2022 Build Tools VCTools), WebView2 runtime.
      - macOS: Xcode Command Line Tools (`xcode-select -p`).
-     - Linux (Debian/Ubuntu): libwebkit2gtk-4.1-dev, build-essential, libxdo-dev, libssl-dev,
-       libayatana-appindicator3-dev, librsvg2-dev, libxcb1-dev, libxrandr-dev, libdbus-1-dev, libsecret-1-dev.
+     - Linux (Debian/Ubuntu): libwebkit2gtk-4.1-dev, build-essential, pkg-config, libxdo-dev, libxtst-dev, libxi-dev,
+       libssl-dev, libayatana-appindicator3-dev, librsvg2-dev, libxcb1-dev, libxrandr-dev, libdbus-1-dev,
+       libsecret-1-dev, libpipewire-0.3-dev, libclang-dev.
 
   2. INSTALL_MISSING (only what is absent):
      - Windows (PowerShell 5.1+ — use `;`, not `&&`):
@@ -112,8 +113,9 @@ PROCEDURE:
          brew install node rustup-init && rustup-init -y
      - Linux (Debian/Ubuntu):
          sudo apt-get update && sudo apt-get install -y \
-           git curl wget file build-essential libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
-           libayatana-appindicator3-dev librsvg2-dev libxcb1-dev libxrandr-dev libdbus-1-dev libsecret-1-dev
+           git curl wget file build-essential pkg-config libwebkit2gtk-4.1-dev libxdo-dev libxtst-dev libxi-dev \
+           libssl-dev libayatana-appindicator3-dev librsvg2-dev libxcb1-dev libxrandr-dev libdbus-1-dev \
+           libsecret-1-dev libpipewire-0.3-dev libclang-dev
          # Install Node >= 20 LTS if missing, and rustup:
          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
@@ -199,9 +201,9 @@ OUTPUT_FORMAT:
 ### Linux (Debian / Ubuntu)
 ```bash
 sudo apt update
-sudo apt install -y libwebkit2gtk-4.1-dev build-essential curl wget file \
-  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
-  libxcb1-dev libxrandr-dev libdbus-1-dev libsecret-1-dev
+sudo apt install -y libwebkit2gtk-4.1-dev build-essential curl wget file pkg-config \
+  libxdo-dev libxtst-dev libxi-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
+  libxcb1-dev libxrandr-dev libdbus-1-dev libsecret-1-dev libpipewire-0.3-dev libclang-dev
 ```
 
 ### Commandes

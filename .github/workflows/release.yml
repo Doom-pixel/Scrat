@@ -4,12 +4,62 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to build and release (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
 
 permissions:
   contents: write
 
 jobs:
+  create-release:
+    name: Create Draft Release
+    runs-on: ubuntu-latest
+    outputs:
+      release_id: ${{ steps.get_release.outputs.id }}
+      tag: ${{ steps.get_release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create or reuse draft release
+        id: get_release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            cat <<'EOF' > /tmp/release-notes.md
+          ## Scrat
+
+          Local-first, open-source (**AGPLv3**) AI context collector, non-destructive screenshot annotator, and real-time cost tracker built with **Tauri v2**, **Rust**, and **React 18**.
+
+          ### Highlights
+          - **Global shortcuts everywhere**: `Ctrl + Shift + C` (short press = copy selection/file/image, long press = screen capture), `Ctrl + Shift + V` (smart sequential paste with annotated screenshots), `Alt + Space` (quick overlay).
+          - **Built-in Canvas annotation editor**: arrow, rectangle, inline text, pen, highlighter, pixelate blur, undo/redo, captions, non-destructive PNG export.
+          - **CLI subscriptions & BYOK APIs**: 6 local CLI agents + 15 API/local providers (including **DeepSeek** multimodal vision with automatic text-only fallback) and automatic engine fallback.
+          - **Real-time cost tracking**: total, monthly, and daily costs with breakdown **per API key/provider** and **per model** (`input_tokens` / `output_tokens` + exact OpenRouter `usage.cost` when available).
+          - **Security & Privacy**: zero mandatory servers; API keys stored exclusively in your OS native keychain (`keyring`); data persisted locally in SQLite.
+          - **Bilingual FR / EN** with **Botanical Minimal** design & 6 customizable color palettes.
+
+          ### Downloads
+          - **Windows**: `.msi` or `.exe` (NSIS) installer
+          - **macOS (Universal)**: `.dmg`
+          - **Linux**: `.AppImage` or `.deb`
+
+          *Licensed under GNU AGPLv3.*
+          EOF
+            gh release create "$TAG" --draft --title "Scrat $TAG" --notes-file /tmp/release-notes.md
+          fi
+          RELEASE_ID=$(gh api "repos/${{ github.repository }}/releases/tags/$TAG" --jq .id 2>/dev/null || gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name==\"$TAG\") | .id")
+          echo "id=$RELEASE_ID" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
   build-tauri:
+    name: Build (${{ matrix.platform }})
+    needs: create-release
     strategy:
       fail-fast: false
       matrix:
@@ -24,15 +74,18 @@ jobs:
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.create-release.outputs.tag }}
 
       - name: Install Linux dependencies
         if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            libwebkit2gtk-4.1-dev build-essential curl wget file \
-            libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
-            libxcb1-dev libxrandr-dev libdbus-1-dev libsecret-1-dev
+            libwebkit2gtk-4.1-dev build-essential curl wget file pkg-config \
+            libxdo-dev libxtst-dev libxi-dev libssl-dev libayatana-appindicator3-dev \
+            librsvg2-dev libxcb1-dev libxrandr-dev libdbus-1-dev libsecret-1-dev \
+            libpipewire-0.3-dev libclang-dev
 
       - uses: actions/setup-node@v4
         with:
@@ -53,9 +106,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v__VERSION__
-          releaseName: 'Scrat v__VERSION__'
-          releaseBody: 'See the assets below to download and install Scrat for your operating system.'
-          releaseDraft: true
-          prerelease: false
+          releaseId: ${{ needs.create-release.outputs.release_id }}
           args: ${{ matrix.args }}
+
+  publish-release:
+    name: Publish Release
+    needs: [create-release, build-tauri]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.create-release.outputs.tag }}
+        run: |
+          gh release edit "$TAG" --repo "${{ github.repository }}" --draft=false --latest

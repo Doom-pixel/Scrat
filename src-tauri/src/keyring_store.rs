@@ -60,6 +60,11 @@ mod tests {
 
     #[test]
     fn keyring_round_trip_and_cleanup() {
+        #[cfg(target_os = "linux")]
+        if std::env::var("DBUS_SESSION_BUS_ADDRESS").is_err() {
+            return;
+        }
+
         let _guard = CleanupGuard;
         let _ = delete_api_key(TEST_ID);
 
