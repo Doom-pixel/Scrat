@@ -1,7 +1,7 @@
 {
   "name": "scrat",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Collecteur de contexte multi-sources, annotation et structuration IA local-first (BYOK & abonnements CLI)",
   "license": "AGPL-3.0-or-later",
   "type": "module",

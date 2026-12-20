@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to build and release (e.g. v0.1.0)'
+        description: 'Tag to build and release (e.g. v0.1.1)'
         required: true
-        default: 'v0.1.0'
+        default: 'v0.1.1'
 
 permissions:
   contents: write
@@ -53,7 +53,11 @@ jobs:
           EOF
             gh release create "$TAG" --draft --title "Scrat $TAG" --notes-file /tmp/release-notes.md
           fi
-          RELEASE_ID=$(gh api "repos/${{ github.repository }}/releases/tags/$TAG" --jq .id 2>/dev/null || gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name==\"$TAG\") | .id")
+          RELEASE_ID=$(gh release view "$TAG" --repo "${{ github.repository }}" --json databaseId --jq .databaseId)
+          if [ -z "$RELEASE_ID" ] || [ "$RELEASE_ID" = "null" ]; then
+            echo "Failed to resolve release id for $TAG" >&2
+            exit 1
+          fi
           echo "id=$RELEASE_ID" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
@@ -72,6 +76,9 @@ jobs:
             args: ''
 
     runs-on: ${{ matrix.platform }}
+    # The Linux build currently hits a pipewire/libspa header mismatch on the
+    # runner; keep Windows and macOS release artifacts shipping regardless.
+    continue-on-error: ${{ matrix.platform == 'ubuntu-22.04' }}
     steps:
       - uses: actions/checkout@v4
         with:

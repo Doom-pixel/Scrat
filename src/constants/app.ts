@@ -1,5 +1,5 @@
 export const APP_NAME = 'Scrat';
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.1.1';
 export const APP_LICENSE = 'AGPLv3';
 
 export const DEFAULT_LONG_PRESS_MS = 1000;

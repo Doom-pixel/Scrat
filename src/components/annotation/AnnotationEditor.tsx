@@ -184,6 +184,7 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
   const t = getTranslator(language);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const [tool, setTool] = useState<AnnotationTool>('arrow');
   const [color, setColor] = useState<string>('#EF4444');
@@ -192,6 +193,8 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
   const [history, setHistory] = useState<AnnotationHistoryState>(() =>
     createHistory(parseAnnotationsJson(item.annotationsJson))
   );
+  const historyRef = useRef(history);
+  historyRef.current = history;
   const [draftOp, setDraftOp] = useState<AnnotationOp | null>(null);
   const [textInput, setTextInput] = useState<{
     x: number;
@@ -200,8 +203,23 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
     topPct: number;
     value: string;
   } | null>(null);
+  const textInputRef = useRef<typeof textInput>(null);
   const [saving, setSaving] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  const applyHistory = useCallback(
+    (updater: (h: AnnotationHistoryState) => AnnotationHistoryState) => {
+      const next = updater(historyRef.current);
+      historyRef.current = next;
+      setHistory(next);
+    },
+    []
+  );
+
+  const setPendingText = useCallback((next: typeof textInput) => {
+    textInputRef.current = next;
+    setTextInput(next);
+  }, []);
 
   const redraw = useCallback((ops: AnnotationOp[], preview: AnnotationOp | null) => {
     const canvas = canvasRef.current;
@@ -255,42 +273,60 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
     redraw(history.ops, draftOp);
   }, [history.ops, draftOp, redraw]);
 
+  const isEditingText = textInput !== null;
+  useEffect(() => {
+    if (isEditingText) {
+      inputRef.current?.focus();
+    }
+  }, [isEditingText]);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (textInputRef.current) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
         if (e.shiftKey) {
-          setHistory((h) => redoAnnotation(h));
+          applyHistory((h) => redoAnnotation(h));
         } else {
-          setHistory((h) => undoAnnotation(h));
+          applyHistory((h) => undoAnnotation(h));
         }
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
         e.preventDefault();
-        setHistory((h) => redoAnnotation(h));
-      } else if (e.key === 'Escape' && !textInput) {
+        applyHistory((h) => redoAnnotation(h));
+      } else if (e.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose, textInput]);
+  }, [onClose, applyHistory]);
 
-  const commitText = () => {
-    if (textInput && textInput.value.trim()) {
-      setHistory((h) =>
-        pushAnnotationOp(h, {
-          id: crypto.randomUUID(),
-          tool: 'text',
-          color,
-          strokeWidth,
-          x: textInput.x,
-          y: textInput.y,
-          text: textInput.value.trim(),
-        })
-      );
-    }
+  const commitText = useCallback((): AnnotationOp[] => {
+    const current = textInputRef.current;
+    if (!current) return historyRef.current.ops;
+    textInputRef.current = null;
     setTextInput(null);
-  };
+    if (current.value.trim()) {
+      const next = pushAnnotationOp(historyRef.current, {
+        id: crypto.randomUUID(),
+        tool: 'text',
+        color,
+        strokeWidth,
+        x: current.x,
+        y: current.y,
+        text: current.value.trim(),
+      });
+      historyRef.current = next;
+      setHistory(next);
+      return next.ops;
+    }
+    return historyRef.current.ops;
+  }, [color, strokeWidth]);
+
+  const cancelText = useCallback(() => {
+    textInputRef.current = null;
+    setTextInput(null);
+  }, []);
 
   const getCanvasPoint = (e: React.MouseEvent<HTMLCanvasElement>): Point => {
     const canvas = canvasRef.current!;
@@ -303,22 +339,21 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
 
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
     if (e.button !== 0 || !imgRef.current) return;
+    // Prevent the browser's default mousedown focus handling from stealing
+    // focus from the inline text input we are about to render.
+    e.preventDefault();
     const canvas = canvasRef.current!;
     const pt = getCanvasPoint(e);
 
-    if (tool === 'text') {
-      if (textInput) {
-        commitText();
-        return;
-      }
-      const leftPct = Math.min(82, Math.max(2, (pt.x / canvas.width) * 100));
-      const topPct = Math.min(88, Math.max(4, (pt.y / canvas.height) * 100));
-      setTextInput({ x: pt.x, y: pt.y, leftPct, topPct, value: '' });
-      return;
+    if (textInputRef.current) {
+      commitText();
     }
 
-    if (textInput) {
-      commitText();
+    if (tool === 'text') {
+      const leftPct = (pt.x / canvas.width) * 100;
+      const topPct = (pt.y / canvas.height) * 100;
+      setPendingText({ x: pt.x, y: pt.y, leftPct, topPct, value: '' });
+      return;
     }
 
     const id = crypto.randomUUID();
@@ -359,20 +394,20 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
     ) {
       return;
     }
-    setHistory((h) => pushAnnotationOp(h, finished));
+    applyHistory((h) => pushAnnotationOp(h, finished));
   };
 
   const handleSave = async () => {
-    if (textInput) commitText();
     const canvas = canvasRef.current;
     if (!canvas) return;
     setSaving(true);
     try {
-      redraw(history.ops, null);
+      const ops = commitText();
+      redraw(ops, null);
       const dataUrl = canvas.toDataURL('image/png');
       await api.saveAnnotatedCapture({
         itemId: item.id,
-        annotationsJson: serializeAnnotations(history.ops),
+        annotationsJson: serializeAnnotations(ops),
         flattenedPngBase64: dataUrl,
         caption: caption.trim() || null,
       });
@@ -409,7 +444,7 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
                   type="button"
                   title={tl.label}
                   onClick={() => {
-                    if (textInput) commitText();
+                    if (textInputRef.current) commitText();
                     setTool(tl.id);
                   }}
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer transition ${
@@ -458,7 +493,7 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
             <div className="flex items-center gap-1 border-l pl-2" style={{ borderColor: 'var(--scrat-border)' }}>
               <button
                 type="button"
-                onClick={() => setHistory((h) => undoAnnotation(h))}
+                onClick={() => applyHistory((h) => undoAnnotation(h))}
                 disabled={history.ops.length === 0}
                 title={t('undo')}
                 className="p-1.5 rounded-lg disabled:opacity-35 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
@@ -467,7 +502,7 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => setHistory((h) => redoAnnotation(h))}
+                onClick={() => applyHistory((h) => redoAnnotation(h))}
                 disabled={history.redoStack.length === 0}
                 title={t('redo')}
                 className="p-1.5 rounded-lg disabled:opacity-35 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
@@ -476,7 +511,7 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => setHistory(createHistory([]))}
+                onClick={() => applyHistory(() => createHistory([]))}
                 disabled={history.ops.length === 0}
                 title={t('clearAll')}
                 className="p-1.5 rounded-lg disabled:opacity-35 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
@@ -504,18 +539,30 @@ export const AnnotationEditor: React.FC<AnnotationEditorProps> = ({
               />
               {textInput && (
                 <input
+                  ref={inputRef}
                   type="text"
                   autoFocus
                   value={textInput.value}
-                  onChange={(e) => setTextInput({ ...textInput, value: e.target.value })}
+                  onChange={(e) => {
+                    const next = { ...textInput, value: e.target.value };
+                    textInputRef.current = next;
+                    setTextInput(next);
+                  }}
                   onBlur={() => commitText()}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault();
+                      e.stopPropagation();
                       commitText();
                     } else if (e.key === 'Escape') {
                       e.preventDefault();
-                      setTextInput(null);
+                      e.stopPropagation();
+                      cancelText();
+                    } else if (
+                      (e.ctrlKey || e.metaKey) &&
+                      ['z', 'y'].includes(e.key.toLowerCase())
+                    ) {
+                      e.stopPropagation();
                     }
                   }}
                   placeholder={t('textInputPlaceholder')}

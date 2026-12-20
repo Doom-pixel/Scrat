@@ -1,6 +1,6 @@
 [package]
 name = "scrat"
-version = "0.1.0"
+version = "0.1.1"
 description = "Collecteur de contexte multi-sources, annotation et structuration IA local-first"
 authors = ["Scrat Contributors"]
 license = "AGPL-3.0-or-later"
