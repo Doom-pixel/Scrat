@@ -34,22 +34,15 @@ Your data is stored locally. When you use a cloud model, the content you generat
 
 ---
 
-## Usage demos
+## Usage demo
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Capture, annotation &amp; streaming generation</strong><br /><br />
-      <img src="docs/media/demo-workflow.gif" alt="Scrat workflow demo" width="420" /><br />
-      <sub><a href="docs/media/demo-workflow.mp4">HD video (MP4)</a></sub>
-    </td>
-    <td align="center" width="50%">
-      <strong>Models, cost tracking &amp; themes</strong><br /><br />
-      <img src="docs/media/demo-models-costs.gif" alt="Scrat models and costs demo" width="420" /><br />
-      <sub><a href="docs/media/demo-models-costs.mp4">HD video (MP4)</a></sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <video src="docs/media/scrat-launch-demo.mp4" controls muted playsinline width="720">
+    <a href="docs/media/scrat-launch-demo.mp4">Watch the Scrat demo video (MP4)</a>
+  </video>
+  <br />
+  <sub><a href="docs/media/scrat-launch-demo.mp4">Watch the Scrat demo video (MP4, 32 s, 1080p)</a></sub>
+</p>
 
 ---
 
