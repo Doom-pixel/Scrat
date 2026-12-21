@@ -36,13 +36,7 @@ Your data is stored locally. When you use a cloud model, the content you generat
 
 ## Usage demo
 
-<p align="center">
-  <a href="docs/media/scrat-launch-demo.mp4">
-    <img src="docs/media/scrat-launch-demo-poster.png" alt="Scrat demo video — click to play (MP4, 32 s)" width="720" />
-  </a>
-  <br />
-  <sub><a href="docs/media/scrat-launch-demo.mp4">▶ Watch the Scrat demo video (MP4, 32 s, 1080p)</a></sub>
-</p>
+https://github.com/user-attachments/assets/5b924953-fa6e-4e8c-9351-d2a32fa35ca2
 
 ---
 
