@@ -37,11 +37,11 @@ Your data is stored locally. When you use a cloud model, the content you generat
 ## Usage demo
 
 <p align="center">
-  <video src="docs/media/scrat-launch-demo.mp4" controls muted playsinline width="720">
-    <a href="docs/media/scrat-launch-demo.mp4">Watch the Scrat demo video (MP4)</a>
-  </video>
+  <a href="docs/media/scrat-launch-demo.mp4">
+    <img src="docs/media/scrat-launch-demo-poster.png" alt="Scrat demo video — click to play (MP4, 32 s)" width="720" />
+  </a>
   <br />
-  <sub><a href="docs/media/scrat-launch-demo.mp4">Watch the Scrat demo video (MP4, 32 s, 1080p)</a></sub>
+  <sub><a href="docs/media/scrat-launch-demo.mp4">▶ Watch the Scrat demo video (MP4, 32 s, 1080p)</a></sub>
 </p>
 
 ---
