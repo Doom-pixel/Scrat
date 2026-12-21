@@ -1,79 +1,112 @@
-# Scrat
-
-**Stack text and screenshots from any app, then paste it all cleanly into your AI.**
-
-[Download for Windows, macOS or Linux](https://github.com/Doom-pixel/Scrat/releases/latest)
-
-- `Ctrl+Shift+C`: add the selection to your context (hold to capture a screen area)
-- `Ctrl+Shift+V`: paste everything, annotated screenshots included
-- `Alt+Space`: quick overlay
-
-Your data is stored locally. When you use a cloud model, the content you generate from is sent to that provider.
-
----
-
 <p align="center">
   <img src="docs/media/logo.svg" alt="" width="72" height="72" />
 </p>
 
+<h1 align="center">Scrat</h1>
+
 <p align="center">
-  <strong>Multi-source context collector, annotation editor and AI clipboard — 100% Open Source (AGPLv3) &amp; local-first.</strong>
+  <strong>Stack text and screenshots from any app, then paste it all cleanly into your AI.</strong>
 </p>
 
 <p align="center"><img src="docs/media/badges.svg" alt="" height="22" /></p>
 
 <p align="center">
-  <img src="docs/media/hero-workspace.png" alt="Scrat Workspace" width="680" />
+  <a href="https://github.com/Doom-pixel/Scrat/releases/latest"><strong>Download for Windows, macOS or Linux</strong></a>
 </p>
 
----
+https://github.com/user-attachments/assets/abe0d807-58c7-404a-a758-5db8dcb35032
 
-**Scrat** eliminates the endless back-and-forth of feeding an AI (personal notes, code snippets, analyses from other AIs, files and annotated screenshots). Silently stack your context from any application, annotate your screenshots, let **Scrat** structure everything through your AI subscription (**CLI**) or your API key (**BYOK**), track your **actual costs per API key and per model**, then paste it all cleanly (images included).
+## How it works
 
-> **Zero server · Local-first · Bilingual FR / EN** — All your data stays local in SQLite and your API keys are stored in your OS's secure keychain (`keyring`).
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl + Shift + C` (short press) | Add the selection (text, code, files or image) to your context |
+| `Ctrl + Shift + C` (long press) | Capture a screen area (threshold configurable, 300–2000 ms) |
+| `Ctrl + Shift + V` | Paste everything: annotated screenshots, then generated or raw text |
+| `Alt + Space` (configurable) | Open or close the quick overlay |
+| `Esc` | Cancel a capture or close the overlay |
 
----
+No more going back and forth to feed your AI notes, code snippets, files and screenshots one by one.
 
-## Usage demo
+## Features
 
-https://github.com/user-attachments/assets/5b924953-fa6e-4e8c-9351-d2a32fa35ca2
+- **Collect from anywhere** with global shortcuts that also work inside Scrat.
+- **Annotate screenshots:** arrow, rectangle, text, pencil, highlighter, blur/redact, captions, undo/redo, flat PNG export.
+- **Structure with AI (optional):** cleaning, deduplication and hierarchy, streamed as Markdown, XML, JSON, plain text or free-form. Switch between raw and generated context, or stop at any time.
+- **Use your own AI:** a CLI subscription or an API key, with automatic fallback.
+- **Track costs:** total, monthly and daily, per API key and per model.
+- **Make it yours:** dark, light or system theme, 6 color palettes, French and English, first-run wizard.
 
----
-
-## UI overview
+## Screenshots
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <strong>Non-destructive annotation editor</strong><br /><br />
-      <img src="docs/media/annotation-editor.png" alt="Annotation editor" width="390" />
-    </td>
-    <td align="center" width="50%">
-      <strong>AI-generated context</strong><br /><br />
-      <img src="docs/media/generated-context.png" alt="Generated context" width="390" />
-    </td>
+    <td align="center" width="50%"><strong>Workspace</strong><br /><img src="docs/media/hero-workspace.png" alt="Scrat workspace" width="390" /></td>
+    <td align="center" width="50%"><strong>Annotation editor</strong><br /><img src="docs/media/annotation-editor.png" alt="Annotation editor" width="390" /></td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <strong>Cost tracking (total, API key &amp; model)</strong><br /><br />
-      <img src="docs/media/settings-costs.png" alt="Costs per API key and per model" width="390" />
-    </td>
-    <td align="center" width="50%">
-      <strong>Theme &amp; shortcut customization</strong><br /><br />
-      <img src="docs/media/settings-themes.png" alt="Settings and themes" width="390" />
-    </td>
+    <td align="center"><strong>AI-generated context</strong><br /><img src="docs/media/generated-context.png" alt="Generated context" width="390" /></td>
+    <td align="center"><strong>Cost tracking</strong><br /><img src="docs/media/settings-costs.png" alt="Costs per API key and model" width="390" /></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Themes and shortcuts</strong><br /><img src="docs/media/settings-themes.png" alt="Settings and themes" width="390" /></td>
+    <td align="center"><strong>Quick overlay</strong><br /><img src="docs/media/quick-overlay.png" alt="Quick overlay" width="390" /></td>
   </tr>
 </table>
 
-<p align="center">
-  <img src="docs/media/quick-overlay.png" alt="Quick overlay Alt+Space" width="440" />
-  <br />
-  <sub>Borderless quick overlay triggered anywhere via <code>Alt + Space</code> (configurable).</sub>
-</p>
+## Supported AI engines
 
----
+**CLI subscriptions:** Claude Code, OpenAI Codex, Gemini CLI, Meta Muse / Muse Code, OpenCode, custom CLI (with dynamic model discovery).
 
-## Prompt for AI Agents (Autonomous Installation)
+**API and local (BYOK):** OpenAI, Anthropic, Google Gemini, Meta (Llama API), Mistral AI, xAI (Grok), DeepSeek, OpenRouter, Groq, Cerebras, Together AI, Fireworks AI, Ollama, LM Studio, any OpenAI-compatible endpoint.
+
+Scrat warns you when the basket contains screenshots and you use a text-only model or CLI mode.
+
+## Privacy
+
+- **Local-first, no Scrat server.** Baskets, history, templates, settings and usage logs are stored in a local SQLite database.
+- **API keys** are stored in your OS keychain (Windows Credential Manager, macOS Keychain, Linux Secret Service).
+- **Cloud models receive your content.** When you generate with a cloud provider or CLI, the context is sent to it. Use Ollama or LM Studio to keep generation on your machine.
+
+## Build from source
+
+You need [Node.js](https://nodejs.org) 20+ and [Rust](https://rustup.rs/).
+
+<details>
+<summary>Platform prerequisites</summary>
+
+- **Windows:** Visual Studio Build Tools (*Desktop development with C++* with Windows SDK) and WebView2 (preinstalled on Windows 10/11)
+- **macOS:** Xcode Command Line Tools (`xcode-select --install`)
+- **Linux (Debian/Ubuntu):**
+
+```bash
+sudo apt update
+sudo apt install -y libwebkit2gtk-4.1-dev build-essential curl wget file pkg-config \
+  libxdo-dev libxtst-dev libxi-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
+  libxcb1-dev libxrandr-dev libdbus-1-dev libsecret-1-dev libpipewire-0.3-dev libclang-dev
+```
+
+</details>
+
+```bash
+git clone https://github.com/Doom-pixel/Scrat.git
+cd Scrat
+npm install
+npm run tauri dev      # Development
+npm run tauri build    # Installers (MSI/NSIS, DMG, AppImage/DEB)
+```
+
+Checks:
+
+```bash
+npm run typecheck
+npm test
+npm run build
+cd src-tauri && cargo test && cd ..
+```
+
+<details>
+<summary>Let an AI agent install it (copy-paste prompt)</summary>
 
 ```text
 TASK: Install, verify, and build/launch Scrat (Tauri v2 / Rust / React 18 / TypeScript).
@@ -144,126 +177,35 @@ OUTPUT_FORMAT:
   - Exact launch command or built bundle path
 ```
 
----
+</details>
 
-## Key features
+## Under the hood
 
-- **Local-first & SQLite:** Baskets, renameable history, templates, settings and usage logs stored locally (`scrat.db`), with a schema ready for future sync (`id` UUID, `created_at`, `updated_at`, `deleted_at`, `sync_version`).
-- **Secure OS keychain:** API keys stored exclusively in Windows Credential Manager, macOS Keychain or Linux Secret Service via `keyring`.
-- **Native global shortcuts (work everywhere, including inside Scrat):**
-  - On **Windows**, non-blocking native keyboard hook `WH_KEYBOARD_LL` (`GetAsyncKeyState`, `LLKHF_INJECTED` filtering, native `SendInput` with `GetClipboardSequenceNumber()` monitoring).
-  - On **macOS / Linux**, `rdev` listener + `enigo` simulation.
-- **Smart screenshot capture & annotations:**
-  - Area selection at exact monitor dimensions (`xcap`), automatically hiding Scrat during capture then restoring it.
-  - Built-in Canvas editor: **Arrow**, **Rectangle**, **Inline free text**, **Pencil**, **Highlighter**, **Blur/Redact**, `Ctrl+Z` / `Ctrl+Y`, caption and flat non-destructive PNG export.
-- **AI generation & structuring:**
-  - Cleaning, deduplication and hierarchical structuring in streaming mode (`Markdown`, `XML`, `JSON`, `Plain text` or free-form format) with instant `Raw` / `Generated context` toggle and immediate stop button (`Stop`).
-  - Subtle warning for text-only models or CLI mode when the basket contains screenshots.
-- **Built-in cost tracking:**
-  - Real `input_tokens` / `output_tokens` counts returned by APIs (`Anthropic`, `Google Gemini`, `Ollama`, `OpenAI-compatible` with `stream_options.include_usage`).
-  - Actual OpenRouter cost (`usage.cost`) or estimate via the public USD / 1M tokens pricing table.
-  - Summary view **Total cost / This month / Today** + breakdown **per API key / provider** and **per model** + direct display in the sidebar.
-- **Modular AI engines + automatic fallback:**
-  - **6 local CLI subscriptions:** Claude Code CLI, OpenAI Codex CLI, Gemini CLI, Meta Muse / Muse Code CLI, OpenCode CLI, custom CLI (with dynamic model discovery).
-  - **15 API providers (BYOK & Local):** OpenAI, Anthropic, Google Gemini, Meta (Llama API), Mistral AI, xAI (Grok), **DeepSeek** (multimodal vision included + automatic text fallback if a model rejects `image_url`), OpenRouter, Groq, Cerebras, Together AI, Fireworks AI, Ollama (`localhost:11434`), LM Studio (`localhost:1234/v1`), custom OpenAI-compatible endpoint.
-- **Botanical Minimal design & FR/EN i18n:**
-  - `Dark` mode (default `#131615` + emerald green `#34D399`), `Light` or `System`, with independent primary and secondary color selectors among 6 palettes and live preview.
-  - First-run wizard (language, colors, CLI/API connection).
+Tauri v2, Rust, React 18, TypeScript, Tailwind CSS v4.
 
----
+<details>
+<summary>Architecture and implementation notes</summary>
 
-## Default global shortcuts
-
-| Shortcut | Action |
-| --- | --- |
-| `Ctrl + Shift + C` (short press) | Silently copies (text, code, files or image) to the active context + toast |
-| `Ctrl + Shift + C` (long press) | Screen area capture (Scrat masks itself automatically, configurable 300–2000 ms threshold) |
-| `Ctrl + Shift + V` | Smart paste (sequential annotated images + generated or raw text) |
-| `Alt + Space` *(configurable)* | Open / close the quick overlay |
-| `Esc` | Cancel area capture / close the overlay |
-
----
-
-## Prerequisites & manual build
-
-### Common
-- **Node.js** `>= 20` and `npm`
-- **Rust** (`rustup`, `rustc`, `cargo`): https://rustup.rs/
-
-### Windows
-- **Visual Studio Build Tools** (*Desktop development with C++* workload with Windows SDK)
-- **WebView2** (preinstalled on Windows 10/11)
-
-### macOS
-- **Xcode Command Line Tools** (`xcode-select --install`)
-
-### Linux (Debian / Ubuntu)
-```bash
-sudo apt update
-sudo apt install -y libwebkit2gtk-4.1-dev build-essential curl wget file pkg-config \
-  libxdo-dev libxtst-dev libxi-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
-  libxcb1-dev libxrandr-dev libdbus-1-dev libsecret-1-dev libpipewire-0.3-dev libclang-dev
-```
-
-### Commands
-```bash
-npm install
-npm run typecheck
-npm test
-npm run build
-cd src-tauri && cargo test && cd ..
-npm run tauri dev      # Development
-npm run tauri build    # Native installer (MSI/NSIS, DMG, AppImage/DEB)
-```
-
----
-
-## Repository architecture
+- **Shortcuts:** native `WH_KEYBOARD_LL` hook on Windows (`GetAsyncKeyState`, `LLKHF_INJECTED` filtering, `SendInput` with `GetClipboardSequenceNumber()` monitoring); `rdev` and `enigo` on macOS and Linux.
+- **Capture:** area selection at exact monitor dimensions (`xcap`); Scrat hides itself during capture.
+- **Costs:** real token counts from Anthropic, Google Gemini, Ollama and OpenAI-compatible APIs; actual OpenRouter cost or an estimate from a public pricing table.
+- **DeepSeek:** multimodal input, with automatic text fallback if a model rejects `image_url`.
+- **Database:** schema ready for future sync (`id` UUID, `created_at`, `updated_at`, `deleted_at`, `sync_version`).
 
 ```text
 Scrat/
-├── .github/
-│   ├── ISSUE_TEMPLATE/         # Bug report & feature request templates
-│   └── workflows/              # CI (TS/Vitest/Cargo) & cross-platform release
-├── docs/media/                 # SVG logo, screenshots & GIF/MP4 demos
-├── src/                        # React 18 + TypeScript + Tailwind CSS v4 frontend
-│   ├── components/
-│   │   ├── annotation/         # Non-destructive HTML5 Canvas editor
-│   │   ├── capture/            # Area capture overlay
-│   │   ├── common/             # ToastView, ColorThemePicker, ShortcutRecorder
-│   │   ├── icons/              # Geometric vector logo (AcornIcon)
-│   │   ├── main/               # Sidebar, ContextWorkspace, SettingsPage
-│   │   ├── onboarding/         # First-run wizard (FR/EN)
-│   │   └── overlay/            # Quick overlay window (Alt + Space)
-│   ├── constants/              # APP_NAME, color palettes, engine registry
-│   ├── i18n/                   # FR / EN translations
-│   ├── lib/                    # Tauri IPC bridge, compiler, vision, cost formatting
-│   └── __tests__/              # Vitest unit tests
-├── src-tauri/                  # Rust backend (Tauri v2)
-│   ├── src/
-│   │   ├── ai/                 # CLI streaming, SSE API adapters, pricing, router
-│   │   ├── capture.rs          # Screenshot capture (xcap) & Win32 anti-reentrancy focus
-│   │   ├── commands.rs         # Tauri IPC commands
-│   │   ├── db.rs               # SQLite persistence, migrations & cost aggregations
-│   │   ├── icon_gen.rs         # Dynamic icon (window, taskbar, tray)
-│   │   ├── keyring_store.rs    # Secure API key storage (OS keychain)
-│   │   ├── paste.rs            # SendInput / clipboard polling / sequential paste
-│   │   └── shortcuts.rs        # WH_KEYBOARD_LL hook (Win) & rdev fallback
-│   ├── capabilities/           # Tauri v2 ACL permissions
-│   └── icons/                  # PNG / ICO / Tray icons
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── LICENSE                     # Full GNU AGPLv3 text
-└── README.md
+├── .github/            # Issue templates, CI and release workflows
+├── docs/media/         # Logo, screenshots and demos
+├── src/                # React frontend (components, i18n, lib, tests)
+└── src-tauri/          # Rust backend (ai, capture, db, keyring, paste, shortcuts)
 ```
 
----
+</details>
 
-## Contributing & Security
+## Contributing and security
 
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
-- To report a security vulnerability, follow [SECURITY.md](SECURITY.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. To report a vulnerability, follow [SECURITY.md](SECURITY.md).
 
 ## License
 
-Distributed under the **GNU Affero General Public License v3.0 (AGPLv3)**. See the full text in [LICENSE](LICENSE).
+[GNU AGPLv3](LICENSE).
