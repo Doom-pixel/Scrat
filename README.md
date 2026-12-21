@@ -14,7 +14,7 @@
   <a href="https://github.com/Doom-pixel/Scrat/releases/latest"><strong>Download for Windows, macOS or Linux</strong></a>
 </p>
 
-https://github.com/user-attachments/assets/de027a92-e91a-4348-b026-525dccd6ca1b
+https://github.com/user-attachments/assets/3414741d-8a04-4db4-9e38-42ddb00fe270
 
 ## How it works
 
