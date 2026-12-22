@@ -25,7 +25,7 @@ keyring = { version = "3", features = ["apple-native", "windows-native", "sync-s
 arboard = "3"
 rdev = "0.5"
 enigo = "0.3"
-xcap = "0.6"
+xcap = "0.10"
 image = "0.25"
 reqwest = { version = "0.12", features = ["json", "stream", "rustls-tls"], default-features = false }
 futures-util = "0.3"
